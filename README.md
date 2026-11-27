@@ -4,11 +4,11 @@ The german weater service has two ensembles.
 
 Stored locally on levante:
 
-cmip6-foreced Ensemble:
+cmip6-foreced Ensemble (given via ftp server to us from dwd, it is preliminary and for research purpose):
 
        /work/ch0636/eddy/pool/sims/DATEN_DEUTSCHLAND/DWD-Referenz-Ensembles_v2026
 
-cmip5-forced-Ensemble:
+cmip5-forced-Ensemble (is available on the dwd esgf):
 
 	/work/ch0636/eddy/pool/sims/DATEN_DEUTSCHLAND/ESGF_ClimatePredictionsDE
 
@@ -38,7 +38,6 @@ Katharinas environment : indexcalculation13 (you just need to install index_calc
 #### Results:
 
 	/work/ch0636/g300047/UDAG/index_calculation
-
 
 ## Einzugsgebiete:
 
