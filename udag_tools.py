@@ -129,6 +129,75 @@ def plot_change(plotdir,df,col_value, ylabel,r,y1,y2 ,title):
     plt.show()
 
 
+def plot_change_latex(plotdir,df,col_value, ylabel,r,y1,y2 ,title):
+
+    from matplotlib.patches import Patch
+
+    fig, ax = plt.subplots()
+    seasons = df["season"].unique()
+    scenarios = df["scenario"].unique()
+
+
+    colors = [ "darkblue" , "darkred"] 
+
+    stats, positions, box_colors = [], [], []
+    box_width = 0.8 / len(scenarios)
+
+    for i, seas in enumerate(seasons):
+        for j, scenario in enumerate(scenarios):
+            vals = df.loc[
+                (df["season"] == seas) & (df["scenario"] == scenario),
+                col_value
+            ].dropna()
+
+            if vals.empty:
+                continue
+
+            stats.append({
+                "label": str(scenario),
+                "med": vals.median(),
+                "q1": vals.min(),
+                "q3": vals.max(),
+                "whislo": vals.min(),
+                "whishi": vals.max(),
+             })
+            positions.append(i + 1 + (j - (len(scenarios) - 1) / 2) * box_width * 0.6)
+            box_colors.append(colors[j])
+
+    bp = ax.bxp(
+        stats, positions=positions, widths=box_width * 0.4,
+        patch_artist=True, showfliers=False,
+        showcaps=False,
+        medianprops={"visible": False},
+        whiskerprops={"visible": False},
+        )
+    for i, (box, color) in enumerate(zip(bp["boxes"], box_colors)):
+        box.set_facecolor(color)
+        box.set_edgecolor(color)
+        box.set_alpha(0.75)
+        box.set_linewidth(2.5)
+
+
+    ax.set_xticks(range(1, len(seasons) + 1))
+    ax.set_xticklabels(seasons)
+    ax.tick_params(axis="both", labelsize=18)
+    
+    ax.legend(
+        handles=[Patch(facecolor=colors[j], label=scenario, alpha=0.75)
+             for j, scenario in enumerate(scenarios)],
+        loc="upper right",
+        title='scenario',
+        fontsize=14,
+        title_fontsize=14,
+    )
+    #ax.set_title(title)
+    ax.set_ylabel(ylabel, fontsize=18)
+    ax.set_ylim(y1, y2)
+    ax.axhline(y=0, color="gray", linestyle="--", linewidth=1)
+
+    fig.savefig(f"{plotdir}/{col_value}_{r}.png", dpi=1200, bbox_inches="tight")
+    plt.show()
+
 
 def rename_season(df_result):
     
